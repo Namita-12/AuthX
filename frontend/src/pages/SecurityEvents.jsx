@@ -494,6 +494,7 @@ const selectedContributions =
         RISK BREAKDOWN
     </div>
 
+
 <div className="investigation-section">
     <div className="section-label">
         SECURITY DECISION
@@ -501,18 +502,18 @@ const selectedContributions =
 
     <div className="decision-explanation">
         <strong>
-            {evidence?.event?.securityDecision ||
-                selectedDecision?.action ||
+            {selectedData?.securityDecision ||
+                selectedDecision ||
                 "NOT_RECORDED"}
         </strong>
 
         <p>
-            {evidence?.event?.decisionExplanation ||
-                selectedDecision?.message ||
+            {selectedData?.decisionExplanation ||
                 "Explanation unavailable for this event. Check the recorded risk signals."}
         </p>
     </div>
 </div>
+
     {selectedContributions?.length > 0 ? (
         <div className="risk-breakdown-list">
             {selectedContributions.map(
