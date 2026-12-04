@@ -1,3 +1,4 @@
+
 const calculateRiskCorrelation = ({
     behaviorScore,
     behaviorStatus,
@@ -13,6 +14,7 @@ const calculateRiskCorrelation = ({
     let score = 0;
     const evidence = [];
     const actions = [];
+    const contributions = [];
 
     const riskFactors = {
         behavioralAnomaly: behaviorScore ?? 0,
@@ -22,30 +24,62 @@ const calculateRiskCorrelation = ({
 
     if (behaviorStatus === "SUSPICIOUS") {
         score += 25;
-        evidence.push(
-            "Authentication behavior differs from the user's normal pattern"
-        );
+
+        const explanation =
+            "Authentication behavior differs from the user's normal pattern";
+
+        evidence.push(explanation);
+
+        contributions.push({
+            signal: "Behavioral Anomaly",
+            points: 25,
+            explanation
+        });
     }
 
     if (behaviorStatus === "ANOMALOUS") {
         score += 40;
-        evidence.push(
-            "Authentication behavior is highly unusual for this user"
-        );
+
+        const explanation =
+            "Authentication behavior is highly unusual for this user";
+
+        evidence.push(explanation);
+
+        contributions.push({
+            signal: "Highly Anomalous Behavior",
+            points: 40,
+            explanation
+        });
     }
 
     if (recentFailedAttempts >= 3) {
         score += 20;
-        evidence.push(
-            `${recentFailedAttempts} failed login attempts detected recently`
-        );
+
+        const explanation =
+            `${recentFailedAttempts} failed login attempts detected recently`;
+
+        evidence.push(explanation);
+
+        contributions.push({
+            signal: "Repeated Failed Logins",
+            points: 20,
+            explanation
+        });
     }
 
     if (recentFailedAttempts >= 5) {
         score += 15;
-        evidence.push(
-            "Repeated authentication failures may indicate credential attack activity"
-        );
+
+        const explanation =
+            "Repeated authentication failures may indicate credential attack activity";
+
+        evidence.push(explanation);
+
+        contributions.push({
+            signal: "High-Frequency Login Failures",
+            points: 15,
+            explanation
+        });
     }
 
     if (
@@ -53,9 +87,18 @@ const calculateRiskCorrelation = ({
         recentFailedAttempts >= 3
     ) {
         score += 20;
-        evidence.push(
-            "Successful authentication occurred after multiple failed attempts"
-        );
+
+        const explanation =
+            "Successful authentication occurred after multiple failed attempts";
+
+        evidence.push(explanation);
+
+        contributions.push({
+            signal: "Successful Login After Failed Attempts",
+            points: 20,
+            explanation
+        });
+
         actions.push(
             "Require additional authentication"
         );
@@ -83,10 +126,17 @@ const calculateRiskCorrelation = ({
 
         score += credentialContribution;
 
-        evidence.push(
+        const explanation =
             credentialRiskReason ||
-            "Credential exposure risk detected"
-        );
+            "Credential exposure risk detected";
+
+        evidence.push(explanation);
+
+        contributions.push({
+            signal: "Credential Exposure",
+            points: credentialContribution,
+            explanation
+        });
 
         if (eventType === "LOGIN_SUCCESS") {
             actions.push(
@@ -131,6 +181,7 @@ const calculateRiskCorrelation = ({
         confidence: behaviorConfidence,
         riskFactors,
         evidence,
+        contributions,
         recommendedActions: uniqueActions
     };
 };
@@ -138,4 +189,3 @@ const calculateRiskCorrelation = ({
 module.exports = {
     calculateRiskCorrelation
 };
-
