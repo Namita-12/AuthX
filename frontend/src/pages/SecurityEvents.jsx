@@ -98,26 +98,26 @@ const SecurityEvents = () => {
     };
 
     const getRiskReasons = (event) => {
-    const data = getEventData(event);
+        const data = getEventData(event);
 
-    return (
-        data?.riskReasons ||
-        data?.risk?.reasons ||
-        event?.riskReasons ||
-        []
-    );
-};
+        return (
+            data?.riskReasons ||
+            data?.risk?.reasons ||
+            event?.riskReasons ||
+            []
+        );
+    };
 
-const getRiskContributions = (event) => {
-    const data = getEventData(event);
+    const getRiskContributions = (event) => {
+        const data = getEventData(event);
 
-    return (
-        data?.riskContributions ||
-        data?.risk?.contributions ||
-        event?.riskContributions ||
-        []
-    );
-};
+        return (
+            data?.riskContributions ||
+            data?.risk?.contributions ||
+            event?.riskContributions ||
+            []
+        );
+    };
     const getDecision = (event) => {
         const data = getEventData(event);
 
@@ -399,9 +399,13 @@ const getRiskContributions = (event) => {
     const selectedReasons =
         evidence?.risk?.reasons ||
         getRiskReasons(selectedEvent);
-const selectedContributions =
-    evidence?.risk?.contributions ||
-    getRiskContributions(selectedEvent);
+    const evidenceContributions = evidence?.risk?.contributions;
+
+    const selectedContributions =
+        Array.isArray(evidenceContributions) &&
+        evidenceContributions.length > 0
+            ? evidenceContributions
+            : getRiskContributions(selectedEvent);
     const selectedDecision =
         getDecision(selectedEvent);
 
@@ -486,6 +490,36 @@ const selectedContributions =
         RISK BREAKDOWN
     </div>
 
+    {selectedContributions?.length > 0 ? (
+        <div className="risk-breakdown-list">
+            {selectedContributions.map((item, index) => (
+                <div
+                    className="risk-breakdown-item"
+                    key={index}
+                >
+                    <div className="risk-breakdown-content">
+                        <strong>{item.signal}</strong>
+                        <span>{item.explanation}</span>
+                    </div>
+
+                    <b>+{item.points}</b>
+                </div>
+            ))}
+        </div>
+    ) : (
+        <div className="no-risk-signals">
+            <div className="no-risk-icon">✓</div>
+
+            <div>
+                <strong>No scored signals</strong>
+                <span>
+                    No individual risk contributions were recorded
+                    for this event.
+                </span>
+            </div>
+        </div>
+    )}
+</div>
 
 <div className="investigation-section">
     <div className="section-label">
@@ -506,51 +540,7 @@ const selectedContributions =
     </div>
 </div>
 
-    {selectedContributions?.length > 0 ? (
-        <div className="risk-breakdown-list">
-            {selectedContributions.map(
-                (item, index) => (
-                    <div
-                        className="risk-breakdown-item"
-                        key={index}
-                    >
-                        <div className="risk-breakdown-content">
-                            <strong>
-                                {item.signal}
-                            </strong>
 
-                            <span>
-                                {item.explanation}
-                            </span>
-                        </div>
-
-                        <b>
-                            +{item.points}
-                        </b>
-                    </div>
-                )
-            )}
-        </div>
-    ) : (
-        <div className="no-risk-signals">
-            <div className="no-risk-icon">
-                ✓
-            </div>
-
-            <div>
-                <strong>
-                    No scored signals
-                </strong>
-
-                <span>
-                    No individual risk
-                    contributions were recorded
-                    for this event.
-                </span>
-            </div>
-        </div>
-    )}
-</div>
                 <div className="investigation-section">
     <div className="section-label">
         RISK SIGNALS
