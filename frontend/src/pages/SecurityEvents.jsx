@@ -97,25 +97,17 @@ const SecurityEvents = () => {
         );
     };
 
-    const getRiskReasons = (event) => { const getRiskContributions = (event) => {
+    const getRiskReasons = (event) => {
     const data = getEventData(event);
 
     return (
-        data?.riskContributions ||
-        data?.risk?.contributions ||
-        event?.riskContributions ||
+        data?.riskReasons ||
+        data?.risk?.reasons ||
+        event?.riskReasons ||
         []
     );
 };
-        const data = getEventData(event);
 
-        return (
-            data?.riskReasons ||
-            data?.risk?.reasons ||
-            event?.riskReasons ||
-            []
-        );
-    };
 const getRiskContributions = (event) => {
     const data = getEventData(event);
 
